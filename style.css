@@ -1,0 +1,743 @@
+
+/* =================================
+   1. GLOBAL SETTINGS
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --background: #080f1e;
+    --surface: #101b2d;
+    --surface-light: #16243a;
+    --primary: #38bdf8;
+    --secondary: #818cf8;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: rgba(148, 163, 184, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+section {
+    scroll-margin-top: 100px;
+}
+
+/* =================================
+   2. NAVIGATION BAR
+================================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8, 15, 30, 0.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.nav-button {
+    padding: 10px 18px;
+    border: 1px solid var(--primary);
+    border-radius: 7px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-button:hover {
+    background: var(--primary);
+    color: var(--background);
+}
+
+/* =================================
+   3. HERO SECTION
+================================= */
+
+.hero {
+    max-width: 1200px;
+    min-height: 650px;
+    margin: auto;
+    padding: 100px 25px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.hero-label,
+.section-label {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero h2 {
+    font-size: 21px;
+    color: #cbd5e1;
+    margin-bottom: 18px;
+}
+
+.hero-description {
+    max-width: 580px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.primary-button,
+.secondary-button {
+    padding: 13px 22px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.primary-button {
+    background: var(--primary);
+    color: #08111f;
+}
+
+.primary-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(56, 189, 248, 0.2);
+}
+
+.secondary-button {
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.secondary-button:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* =================================
+   4. TERMINAL CARD
+================================= */
+
+.terminal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.terminal-header {
+    background: var(--surface-light);
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.terminal-header span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #64748b;
+}
+
+.terminal-header span:first-child {
+    background: #fb7185;
+}
+
+.terminal-header span:nth-child(2) {
+    background: #fbbf24;
+}
+
+.terminal-header span:nth-child(3) {
+    background: #34d399;
+}
+
+.terminal-header p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.terminal-body {
+    padding: 28px;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.terminal-body p {
+    margin-bottom: 8px;
+}
+
+.terminal-body p span {
+    color: var(--primary);
+}
+
+.terminal-output {
+    color: #cbd5e1;
+    padding-left: 15px;
+    margin-bottom: 20px !important;
+}
+
+.terminal-success {
+    color: #34d399;
+    padding-left: 15px;
+}
+
+/* =================================
+   5. COMMON SECTION SETTINGS
+================================= */
+
+.section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 85px 25px;
+}
+
+.section-title {
+    font-size: 36px;
+    margin-bottom: 25px;
+}
+
+.section-description {
+    max-width: 850px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* =================================
+   6. SKILLS SECTION
+================================= */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 22px 15px;
+    border-radius: 9px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-5px);
+    background: var(--surface-light);
+}
+
+/* =================================
+   7. EXPERIENCE SECTION
+================================= */
+
+.experience-card,
+.education-card {
+    background: var(--surface);
+    padding: 28px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+}
+
+.experience-card h3,
+.education-card h3 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.experience-role {
+    color: var(--primary);
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.experience-card p,
+.education-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =================================
+   8. PROJECTS SECTION
+================================= */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 28px;
+    border-radius: 11px;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--primary);
+}
+
+.project-card h3 {
+    font-size: 20px;
+    margin-bottom: 14px;
+}
+
+.project-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.project-tags span {
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--primary);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+.project-card a {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* =================================
+   9. EDUCATION SECTION
+================================= */
+
+.education-card p {
+    margin-top: 8px;
+}
+
+/* =================================
+   10. CONTACT SECTION
+================================= */
+
+.contact-section {
+    text-align: center;
+}
+
+.contact-section .section-description {
+    margin: auto;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.contact-links a {
+    border: 1px solid var(--border);
+    padding: 12px 25px;
+    border-radius: 7px;
+    color: var(--primary);
+    transition: 0.3s;
+}
+
+.contact-links a:hover {
+    background: var(--primary);
+    color: var(--background);
+}
+
+/* =================================
+   11. VISITOR COUNTER
+================================= */
+
+.visitor-section {
+    text-align: center;
+    background: var(--surface);
+    padding: 45px 20px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.visitor-section p {
+    color: var(--primary);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.visitor-section h2 {
+    font-size: 42px;
+    margin: 10px 0;
+}
+
+.visitor-section span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =================================
+   12. FOOTER
+================================= */
+
+footer {
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* =================================
+   13. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 900px) {
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 75px;
+        gap: 40px;
+    }
+
+    .hero-visual {
+        max-width: 600px;
+        width: 100%;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 18px;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .hero {
+        padding: 65px 22px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero h2 {
+        font-size: 18px;
+    }
+
+    .section {
+        padding: 65px 22px;
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-links {
+        flex-wrap: wrap;
+    }
+}
+
+/* Resume and Hero Buttons */
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+    align-items: center;
+}
+
+.hero-buttons .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 19px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.hero-buttons .btn-outline {
+    border: 1px solid #38bdf8;
+    color: #38bdf8;
+    background: transparent;
+}
+
+.hero-buttons .btn-outline:hover {
+    background: #38bdf8;
+    color: #080f1e;
+    transform: translateY(-3px);
+}
+
+
+/* RESUME SECTION */
+
+.resume-section {
+    text-align: center;
+}
+
+.resume-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.resume-viewer {
+    width: 100%;
+    max-width: 950px;
+    margin: 35px auto 0;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.resume-viewer iframe {
+    display: block;
+    width: 100%;
+    height: 900px;
+    border: none;
+    background: white;
+}
+
+@media (max-width: 650px) {
+    .resume-viewer iframe {
+        height: 650px;
+    }
+}
+
+
+/* Clickable Resume Card */
+
+.resume-card {
+    display: block;
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 55px 25px;
+    text-decoration: none;
+    color: #e2e8f0;
+    background: #111c30;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+}
+
+.resume-card:hover {
+    transform: translateY(-6px);
+    border-color: #38bdf8;
+    box-shadow: 0 12px 35px rgba(56, 189, 248, 0.12);
+}
+
+.resume-card-content {
+    text-align: center;
+}
+
+.resume-icon {
+    display: inline-block;
+    padding: 12px 18px;
+    margin-bottom: 20px;
+    color: #38bdf8;
+    border: 1px solid #38bdf8;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.resume-card h3 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.resume-card p {
+    color: #94a3b8;
+}
+
+.resume-open {
+    display: inline-block;
+    margin-top: 22px;
+    color: #38bdf8;
+    font-weight: 600;
+}
+
+
+
+/* LinkedIn-style Resume Preview */
+
+.resume-preview {
+    display: block;
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 18px;
+    text-decoration: none;
+    color: #e2e8f0;
+    background: #111c30;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 16px;
+    transition: 0.3s ease;
+    overflow: hidden;
+}
+
+.resume-preview:hover {
+    transform: translateY(-5px);
+    border-color: #38bdf8;
+    box-shadow: 0 15px 40px rgba(56, 189, 248, 0.15);
+}
+
+.resume-preview-header,
+.resume-preview-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 8px;
+    font-size: 13px;
+}
+
+.resume-preview-header {
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.pdf-label {
+    color: #38bdf8;
+    font-size: 11px;
+}
+
+.resume-paper {
+    height: 480px;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 5px;
+}
+
+.resume-paper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    pointer-events: none;
+}
+
+.resume-preview-footer {
+    color: #94a3b8;
+    flex-wrap: wrap;
+}
+
+.resume-preview-footer span:last-child {
+    color: #38bdf8;
+    font-weight: 600;
+}
