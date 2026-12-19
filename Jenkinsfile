@@ -34,7 +34,7 @@ stage('AWS Authentication') {
         ]) {
             sh '''
                 export AWS_DEFAULT_REGION=ap-south-1
-                aws sts get-caller-identity
+                /opt/homebrew/bin/aws sts get-caller-identity
             '''
         }
     }
@@ -53,7 +53,7 @@ stage('Deploy to S3') {
             sh '''
                 export AWS_DEFAULT_REGION=ap-south-1
 
-                aws s3 sync . s3://vaibhav-cloud-resume-2026/ \
+                /opt/homebrew/bin/aws s3 sync . s3://vaibhav-cloud-resume-2026/ \
                     --delete \
                     --exclude ".git/*" \
                     --exclude "Jenkinsfile"
