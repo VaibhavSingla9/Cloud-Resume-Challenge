@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,8 +20,8 @@
 
         <nav>
             <a href="#home">Home</a>
-            <a href="#resume">Resume</a>
             <a href="#about">About</a>
+            <a href="#resume">Resume</a>
             <a href="#skills">Skills</a>
             <a href="#experience">Experience</a>
             <a href="#projects">Projects</a>
@@ -116,15 +115,36 @@
         </section>
 
 
+        <!-- 03. ABOUT SECTION -->
+        <section class="section" id="about">
+
+            <p class="section-label">
+                01 / ABOUT ME
+            </p>
+
+            <h2>
+                Infrastructure That <span>Runs Itself.</span>
+            </h2>
+
+            <p class="section-description">
+               I build and automate cloud infrastructure. At Azure Power I replaced manual reporting across a solar portfolio with automated dashboards and data pipelines. On my own time I've built a full DevOps pipeline on AWS — Jenkins, Docker, Kubernetes, with monitoring on top.
+
+Currently deepening my Kubernetes and observability work.
+            </p>
+
+
+        </section>
+
+
         <!-- 02. RESUME SECTION -->
         <!-- Resume Section -->
 
 <section class="section resume-section" id="resume">
-    <p class="section-label">01 / MY RESUME</p>
+    <p class="section-label" style="text-align: left;">02 / MY RESUME</p>
 
-    <h2>My Professional <span>Resume.</span></h2>
+    <h2 style="text-align: left;">My Professional <span>Resume.</span></h2>
 
-    <p class="section-description">
+    <p class="section-description" style="text-align: left;">
         Take a look at my professional resume and explore my
         experience, technical skills and projects.
     </p>
@@ -153,32 +173,6 @@
 
     </a>
 </section>
-
-
-
-        <!-- 03. ABOUT SECTION -->
-        <section class="section" id="about">
-
-            <p class="section-label">
-                02 / ABOUT ME
-            </p>
-
-            <h2>
-                Turning Infrastructure Into <span>Possibilities.</span>
-            </h2>
-
-            <p class="section-description">
-                I am a Computer Science Engineering graduate with
-                hands-on experience in cloud computing, DevOps practices,
-                CI/CD automation, containerization and infrastructure
-                monitoring.
-
-                I enjoy working on practical projects that involve
-                deploying, managing and monitoring applications using
-                modern technologies.
-            </p>
-
-        </section>
 
 
         <!-- 04. TECHNICAL SKILLS -->
@@ -239,9 +233,9 @@
                 </div>
 
                 <p>
-                    Worked on dashboard development and data analysis
-                    activities to improve visibility into solar plant
-                    performance and operational reporting.
+                   Deployed and maintained internal dashboards on AWS EC2 — containerised with Docker, with security groups and instance access configured and managed in-house.
+
+Set up Prometheus and Grafana to monitor the running services, so issues surfaced before users reported them.
                 </p>
 
             </div>
@@ -334,6 +328,70 @@
 
                 </div>
 
+                 <!-- PROJECT 3 -->
+                <div class="project-card">
+
+                    <p class="project-number">
+                        PROJECT 03
+                    </p>
+
+                    <h3>
+                        Serverless Image Processing System
+                    </h3>
+
+                    <p>
+                        An image uploaded to an S3 bucket triggers a Lambda
+                        function that resizes and compresses it, writing the
+                        result to a second bucket. Logs and metrics captured in
+                        CloudWatch, permissions scoped with IAM.
+                    </p>
+
+                    <div class="project-tech">
+                        <span>S3</span>
+                        <span>Lambda</span>
+                        <span>CloudWatch</span>
+                        <span>IAM</span>
+                    </div>
+
+                </div>
+
+
+                <!-- PROJECT 4 -->
+                <div class="project-card">
+
+                    <p class="project-number">
+                        PROJECT 04
+                    </p>
+
+                    <h3>
+                        Cloud Resume Challenge
+                    </h3>
+
+                    <p>
+                        A static front end hosted on S3 and delivered
+                        through CloudFront with Route 53 for DNS, plus a visitor
+                        counter running on API Gateway, Lambda and DynamoDB.
+                    </p>
+
+                    <div class="project-tech">
+                        <span>S3</span>
+                        <span>CloudFront</span>
+                        <span>Route 53</span>
+                        <span>Lambda</span>
+                        <span>DynamoDB</span>
+                    </div>
+
+                    <a
+                        href="https://github.com/VaibhavSingla9/Cloud-Resume-Challenge"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        View on GitHub ↗
+
+                    </a>
+
+                </div>
+
             </div>
 
         </section>
@@ -404,6 +462,10 @@
 
                     LinkedIn ↗
 
+                </a>
+
+                <a href="mailto:workwithvaibhav1234@gmail.com">
+                    Email ↗
                 </a>
 
             </div>

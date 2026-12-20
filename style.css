@@ -1,8 +1,4 @@
 
-/* =================================
-   1. GLOBAL SETTINGS
-================================= */
-
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
@@ -39,10 +35,7 @@ section {
     scroll-margin-top: 100px;
 }
 
-/* =================================
-   2. NAVIGATION BAR
-================================= */
-
+/* NAVIGATION */
 header {
     position: sticky;
     top: 0;
@@ -65,26 +58,27 @@ header {
 .logo {
     font-size: 27px;
     font-weight: 800;
-    color: var(--text);
 }
 
-.logo span {
+.logo span,
+.hero h1 span,
+.section h2 span {
     color: var(--primary);
 }
 
-.nav-links {
+.navbar nav {
     display: flex;
-    list-style: none;
-    gap: 28px;
+    flex-wrap: wrap;
+    gap: 22px;
 }
 
-.nav-links a {
+.navbar nav a {
     color: var(--muted);
     font-size: 13px;
     transition: 0.3s;
 }
 
-.nav-links a:hover {
+.navbar nav a:hover {
     color: var(--primary);
 }
 
@@ -103,10 +97,7 @@ header {
     color: var(--background);
 }
 
-/* =================================
-   3. HERO SECTION
-================================= */
-
+/* HERO */
 .hero {
     max-width: 1200px;
     min-height: 650px;
@@ -118,7 +109,7 @@ header {
     gap: 55px;
 }
 
-.hero-label,
+.eyebrow,
 .section-label {
     color: var(--primary);
     font-size: 12px;
@@ -133,17 +124,13 @@ header {
     margin-bottom: 18px;
 }
 
-.hero h1 span {
-    color: var(--primary);
-}
-
 .hero h2 {
     font-size: 21px;
     color: #cbd5e1;
     margin-bottom: 18px;
 }
 
-.hero-description {
+.hero-content > p:not(.eyebrow) {
     max-width: 580px;
     color: var(--muted);
     font-size: 15px;
@@ -151,45 +138,46 @@ header {
 
 .hero-buttons {
     display: flex;
-    gap: 15px;
-    margin-top: 30px;
     flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 28px;
 }
 
-.primary-button,
-.secondary-button {
-    padding: 13px 22px;
-    border-radius: 7px;
+.hero-buttons .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 19px;
+    border-radius: 8px;
     font-size: 14px;
     font-weight: 600;
     transition: 0.3s;
 }
 
-.primary-button {
+.btn-primary {
     background: var(--primary);
-    color: #08111f;
+    color: var(--background);
 }
 
-.primary-button:hover {
+.btn-primary:hover {
     transform: translateY(-3px);
     box-shadow: 0 8px 25px rgba(56, 189, 248, 0.2);
 }
 
-.secondary-button {
-    border: 1px solid var(--border);
-    color: var(--text);
-}
-
-.secondary-button:hover {
-    border-color: var(--primary);
+.btn-outline {
+    border: 1px solid var(--primary);
     color: var(--primary);
 }
 
-/* =================================
-   4. TERMINAL CARD
-================================= */
+.btn-outline:hover {
+    background: var(--primary);
+    color: var(--background);
+    transform: translateY(-3px);
+}
 
-.terminal-card {
+/* TERMINAL */
+.terminal {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 13px;
@@ -241,32 +229,28 @@ header {
     margin-bottom: 8px;
 }
 
-.terminal-body p span {
+.terminal-green {
     color: var(--primary);
 }
 
-.terminal-output {
-    color: #cbd5e1;
-    padding-left: 15px;
-    margin-bottom: 20px !important;
+.terminal-body h3 {
+    margin-bottom: 18px;
+    font-size: 14px;
+    font-weight: 500;
 }
 
-.terminal-success {
+.terminal-body .available {
     color: #34d399;
-    padding-left: 15px;
 }
 
-/* =================================
-   5. COMMON SECTION SETTINGS
-================================= */
-
+/* COMMON SECTIONS */
 .section {
     max-width: 1200px;
     margin: auto;
     padding: 85px 25px;
 }
 
-.section-title {
+.section h2 {
     font-size: 36px;
     margin-bottom: 25px;
 }
@@ -277,10 +261,75 @@ header {
     font-size: 15px;
 }
 
-/* =================================
-   6. SKILLS SECTION
-================================= */
+/* RESUME */
+.resume-section {
+    text-align: center;
+}
 
+.resume-preview {
+    display: block;
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 18px;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 16px;
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.resume-preview:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: 0 15px 40px rgba(56, 189, 248, 0.15);
+}
+
+.resume-preview-header,
+.resume-preview-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 8px;
+    font-size: 13px;
+}
+
+.resume-preview-header {
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.pdf-label {
+    color: var(--primary);
+    font-size: 11px;
+}
+
+.resume-paper {
+    height: 480px;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 5px;
+}
+
+.resume-paper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    pointer-events: none;
+}
+
+.resume-preview-footer {
+    color: var(--muted);
+    flex-wrap: wrap;
+}
+
+.resume-preview-footer span:last-child {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* SKILLS */
 .skills-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -305,10 +354,7 @@ header {
     background: var(--surface-light);
 }
 
-/* =================================
-   7. EXPERIENCE SECTION
-================================= */
-
+/* EXPERIENCE & EDUCATION */
 .experience-card,
 .education-card {
     background: var(--surface);
@@ -318,16 +364,18 @@ header {
     border-left: 3px solid var(--primary);
 }
 
+.experience-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
 .experience-card h3,
 .education-card h3 {
     font-size: 20px;
     margin-bottom: 5px;
-}
-
-.experience-role {
-    color: var(--primary);
-    margin-bottom: 15px;
-    font-size: 14px;
 }
 
 .experience-card p,
@@ -336,10 +384,17 @@ header {
     font-size: 14px;
 }
 
-/* =================================
-   8. PROJECTS SECTION
-================================= */
+.experience-tag {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+}
 
+.education-card p {
+    margin-top: 8px;
+}
+
+/* PROJECTS */
 .projects-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -359,6 +414,13 @@ header {
     border-color: var(--primary);
 }
 
+.project-number {
+    color: var(--primary) !important;
+    font-size: 12px !important;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
 .project-card h3 {
     font-size: 20px;
     margin-bottom: 14px;
@@ -370,14 +432,14 @@ header {
     margin-bottom: 20px;
 }
 
-.project-tags {
+.project-tech {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     margin-bottom: 22px;
 }
 
-.project-tags span {
+.project-tech span {
     background: rgba(56, 189, 248, 0.1);
     color: var(--primary);
     padding: 5px 10px;
@@ -391,24 +453,15 @@ header {
     font-weight: 600;
 }
 
-/* =================================
-   9. EDUCATION SECTION
-================================= */
-
-.education-card p {
-    margin-top: 8px;
-}
-
-/* =================================
-   10. CONTACT SECTION
-================================= */
-
+/* CONTACT */
 .contact-section {
     text-align: center;
 }
 
-.contact-section .section-description {
+.contact-section > p:not(.section-label) {
+    max-width: 650px;
     margin: auto;
+    color: var(--muted);
 }
 
 .contact-links {
@@ -431,10 +484,7 @@ header {
     color: var(--background);
 }
 
-/* =================================
-   11. VISITOR COUNTER
-================================= */
-
+/* VISITOR COUNTER */
 .visitor-section {
     text-align: center;
     background: var(--surface);
@@ -455,15 +505,7 @@ header {
     margin: 10px 0;
 }
 
-.visitor-section span {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-/* =================================
-   12. FOOTER
-================================= */
-
+/* FOOTER */
 footer {
     padding: 25px;
     text-align: center;
@@ -471,13 +513,9 @@ footer {
     font-size: 12px;
 }
 
-/* =================================
-   13. RESPONSIVE DESIGN
-================================= */
-
+/* RESPONSIVE DESIGN */
 @media (max-width: 900px) {
-
-    .nav-links {
+    .navbar nav {
         gap: 13px;
     }
 
@@ -498,16 +536,14 @@ footer {
 }
 
 @media (max-width: 650px) {
-
     .navbar {
         flex-wrap: wrap;
         justify-content: center;
     }
 
-    .nav-links {
+    .navbar nav {
         width: 100%;
         justify-content: center;
-        flex-wrap: wrap;
         gap: 12px 18px;
     }
 
@@ -531,7 +567,7 @@ footer {
         padding: 65px 22px;
     }
 
-    .section-title {
+    .section h2 {
         font-size: 29px;
     }
 
@@ -546,198 +582,13 @@ footer {
     .contact-links {
         flex-wrap: wrap;
     }
-}
 
-/* Resume and Hero Buttons */
-.hero-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    margin-top: 28px;
-    align-items: center;
-}
-
-.hero-buttons .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 13px 19px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.hero-buttons .btn-outline {
-    border: 1px solid #38bdf8;
-    color: #38bdf8;
-    background: transparent;
-}
-
-.hero-buttons .btn-outline:hover {
-    background: #38bdf8;
-    color: #080f1e;
-    transform: translateY(-3px);
-}
-
-
-/* RESUME SECTION */
-
-.resume-section {
-    text-align: center;
-}
-
-.resume-actions {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin: 30px 0;
-}
-
-.resume-viewer {
-    width: 100%;
-    max-width: 950px;
-    margin: 35px auto 0;
-    background: #ffffff;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid rgba(56, 189, 248, 0.3);
-}
-
-.resume-viewer iframe {
-    display: block;
-    width: 100%;
-    height: 900px;
-    border: none;
-    background: white;
-}
-
-@media (max-width: 650px) {
-    .resume-viewer iframe {
-        height: 650px;
+    .resume-paper {
+        height: 380px;
     }
-}
 
-
-/* Clickable Resume Card */
-
-.resume-card {
-    display: block;
-    max-width: 650px;
-    margin: 35px auto;
-    padding: 55px 25px;
-    text-decoration: none;
-    color: #e2e8f0;
-    background: #111c30;
-    border: 1px solid rgba(56, 189, 248, 0.3);
-    border-radius: 16px;
-    transition: all 0.3s ease;
-}
-
-.resume-card:hover {
-    transform: translateY(-6px);
-    border-color: #38bdf8;
-    box-shadow: 0 12px 35px rgba(56, 189, 248, 0.12);
-}
-
-.resume-card-content {
-    text-align: center;
-}
-
-.resume-icon {
-    display: inline-block;
-    padding: 12px 18px;
-    margin-bottom: 20px;
-    color: #38bdf8;
-    border: 1px solid #38bdf8;
-    border-radius: 8px;
-    font-weight: 700;
-}
-
-.resume-card h3 {
-    font-size: 25px;
-    margin-bottom: 8px;
-}
-
-.resume-card p {
-    color: #94a3b8;
-}
-
-.resume-open {
-    display: inline-block;
-    margin-top: 22px;
-    color: #38bdf8;
-    font-weight: 600;
-}
-
-
-
-/* LinkedIn-style Resume Preview */
-
-.resume-preview {
-    display: block;
-    max-width: 750px;
-    margin: 40px auto;
-    padding: 18px;
-    text-decoration: none;
-    color: #e2e8f0;
-    background: #111c30;
-    border: 1px solid rgba(56, 189, 248, 0.25);
-    border-radius: 16px;
-    transition: 0.3s ease;
-    overflow: hidden;
-}
-
-.resume-preview:hover {
-    transform: translateY(-5px);
-    border-color: #38bdf8;
-    box-shadow: 0 15px 40px rgba(56, 189, 248, 0.15);
-}
-
-.resume-preview-header,
-.resume-preview-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 8px;
-    font-size: 13px;
-}
-
-.resume-preview-header {
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-.pdf-label {
-    color: #38bdf8;
-    font-size: 11px;
-}
-
-.resume-paper {
-    height: 480px;
-    overflow: hidden;
-    background: #fff;
-    border-radius: 5px;
-}
-
-.resume-paper iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-    pointer-events: none;
-}
-
-.resume-preview-footer {
-    color: #94a3b8;
-    flex-wrap: wrap;
-}
-
-.resume-preview-footer span:last-child {
-    color: #38bdf8;
-    font-weight: 600;
+    .resume-preview-header,
+    .resume-preview-footer {
+        font-size: 11px;
+    }
 }

@@ -1,3 +1,4 @@
+
 async function updateVisitorCount() {
     try {
         const response = await fetch(
